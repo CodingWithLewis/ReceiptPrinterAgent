@@ -88,7 +88,13 @@ async def main():
     print("=" * 50)
 
     # Initialize database
-    db = TaskDatabase()
+    try:
+        db = TaskDatabase()
+        print("💾 Database initialized successfully")
+    except Exception as e:
+        print(f"❌ Database initialization failed: {e}")
+        print("💡 Run 'python setup_validation.py' to check your setup")
+        return
 
     try:
         # Get user email from environment or ask
@@ -132,14 +138,18 @@ async def main():
                     continue
 
                 # Add new task to database
-                db_task = TaskRecord(
-                    name=task.name,
-                    priority=task.priority,
-                    due_date=task.due_date,
-                    created_at=datetime.datetime.now().isoformat(),
-                )
-                db.add_task(db_task)
-                new_tasks.append(task)
+                try:
+                    db_task = TaskRecord(
+                        name=task.name,
+                        priority=task.priority,
+                        due_date=task.due_date,
+                        created_at=datetime.datetime.now().isoformat(),
+                    )
+                    db.add_task(db_task)
+                    new_tasks.append(task)
+                except Exception as e:
+                    print(f"   ⚠️  Failed to save task '{task.name}': {e}")
+                    continue
 
             # Print summary of database operations
             if new_tasks:
