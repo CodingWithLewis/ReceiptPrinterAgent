@@ -5,3 +5,9 @@ libsql-experimental
 openai
 python-dotenv
 pydantic
+reportlab
+pdf2image
+Pillow
+python-escpos
+imgkit
+selenium

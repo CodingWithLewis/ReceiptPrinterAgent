@@ -46,6 +46,9 @@ class TaskDatabase:
         else:
             # Local SQLite database
             self.conn = libsql.connect("tasks.db")
+        
+        # Initialize database tables
+        self._create_tables()
 
     def _create_tables(self):
         """Create tasks table with embeddings if it doesn't exist."""
